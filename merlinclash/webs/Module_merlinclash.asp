@@ -1618,7 +1618,7 @@
         //在线获取广告区
         function notice_show() {
             intoQueue({
-                url: 'https://raw.githubusercontent.com/rzdbaba-china/MerlinClash2/master/push_message.json.js',
+                url: 'https://raw.githubusercontent.com/rzdbaba-china/MerlinClash2/main/push_message.json.js',
                 type: 'GET',
                 dataType: 'json',
                 success: function (res) {
