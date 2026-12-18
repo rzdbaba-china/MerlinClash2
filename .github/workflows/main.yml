@@ -1,0 +1,41 @@
+name: Build Packages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build packages
+        run: |
+          chmod +x build.sh
+          bash build.sh
+          cat package/md5sum
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: MC2-packages
+          path: |
+            package/MC2_*.tar.gz
+            package/md5sum
+          if-no-files-found: error
+
+      - name: Attach to Release (on tag/release)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            package/MC2_*.tar.gz
+            package/md5sum
