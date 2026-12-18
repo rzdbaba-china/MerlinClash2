@@ -9,7 +9,7 @@ LOG_FILE=“”
 
 # mkdir -p /tmp/upload >/dev/null 2>&1
 # alias echo_date='echo 【$(TZ=UTC-8 date -R +%Y年%m月%d日\ %X)】:'
-main_url="https://raw.githubusercontent.com/fastbash/MerlinClash2/refs/heads/main"
+main_url="https://raw.githubusercontent.com/rzdbaba-china/MerlinClash2/refs/heads/main"
 
 
 LOCK_FILE=/var/lock/clash_update.lock

@@ -1,3 +1,7 @@
+MerlinClash2 v0.3.6
+- 在线版本更新地址（main_url）改为 rzdbaba-china/MerlinClash2
+- 公告栏与安装提示中的仓库地址同步改为 rzdbaba-china/MerlinClash2
+
 MerlinClash2 v0.3.5
 - 更新 ARMv7(ARM32) 内核至 mihomo 1.19.35（UPX 压缩，12.8MB）
 - 优化 build.sh：可选构建单架构、失败即停、构建后自动校验 md5、清理临时目录
@@ -50,6 +54,6 @@ Merlin Clash 2
 9.安装默认判定是否需要开启大陆ip绕行/队列请求;
 10.移除一些无用功能;
 11.更新内核至mihomo 1.19.3
-12.更新zash面板/大陆ip地区数据库/geoip数据库。
+12.更新zash面板/大陆ip数据库/geoip数据库。
 13.移除ax56v2/ax57精简支持(因为内核变大，精简了也放不下)
 14.其他不记得了的修改……

@@ -22,6 +22,7 @@ permissions:
 env:
   MIHOMO_VERSION: v1.19.35
   UPX_VERSION: v5.3.1
+  REPO_OWNER: rzdbaba-china
 
 jobs:
   build:
@@ -29,6 +30,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+
+      - name: 同步仓库地址指向本库
+        run: |
+          set -euo pipefail
+          sed -i "s#raw.githubusercontent.com/fastbash/MerlinClash2#raw.githubusercontent.com/${REPO_OWNER}/MerlinClash2#g; s#github.com/fastbash/MerlinClash2#github.com/${REPO_OWNER}/MerlinClash2#g" \
+            merlinclash/install.sh merlinclash/webs/Module_merlinclash.asp
+          git diff --stat
 
       - name: 同步 mihomo 最新内核（armv7）
         run: |
@@ -68,7 +76,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add merlinclash/bin32/clash package package_history
+          git add merlinclash/bin32/clash merlinclash/install.sh merlinclash/webs/Module_merlinclash.asp package package_history
           if git diff --cached --quiet; then
             echo "构建产物无变化，跳过提交"
           else
