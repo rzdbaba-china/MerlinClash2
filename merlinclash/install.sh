@@ -230,7 +230,7 @@ set_skin(){
 exit_install(){
     case $1 in
         1)
-            echo_date "MerlinClash2项目地址：https://github.com/fastbash/MerlinClash2"
+            echo_date "MerlinClash2项目地址：https://github.com/rzdbaba-china/MerlinClash2"
             echo_date "退出安装！"
             rm -rf "/tmp/${module:?}"* >/dev/null 2>&1
             exit 1
