@@ -87,6 +87,12 @@ proxies_line=$(cat $yaml_tmp | grep -n "^proxies:" | awk -F ":" '{print $1}')
 #20200902+++++++++++++++
 #COMP 左>右，值-1；左等于右，值0；左<右，值1
 port_line=$(cat $yaml_tmp | grep -n "^port:" | awk -F ":" '{print $1}' | head -1)
+if [ -z "$port_line" ] && [ -n "$proxies_line" ]; then
+    sed -i '1i port: 3333' $yaml_tmp
+    port_line=1
+    proxies_line=$((proxies_line + 1))
+    echo_date "配置文件未包含port:参数，已自动补充 port: 3333" >> $LOG_FILE
+fi
 echo_date "port:行数为$port_line" >> $LOG_FILE
 echo_date "proxies:行数为$proxies_line" >> $LOG_FILE
 
@@ -136,4 +142,3 @@ echo_date "配置文件【预处理完成】，若在[配置文件选择]中看�
 echo_date "**************************************************************" >> $LOG_FILE
 echo_date "***配置文件订阅成功！！！配置文件订阅成功！！！配置文件订阅成功！！！****" >>"$LOG_FILE"
 echo_date "**************************************************************" >> $LOG_FILE
-

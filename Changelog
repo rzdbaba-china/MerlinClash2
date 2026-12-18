@@ -1,3 +1,7 @@
+MerlinClash2 v0.3.7
+- 兼容 Sub-Store 等只输出片段(proxies/proxy-groups/rules)的订阅：缺少 port:/mixed-port: 时自动补充 port: 3333 通过校验（实际使用插件标准头部配置）
+- clash_checkyaml.sh / clash_yaml_sub.sh / clash_yaml_upload_sub.sh 同步处理
+
 MerlinClash2 v0.3.6
 - 在线版本更新地址（main_url）改为 rzdbaba-china/MerlinClash2
 - 公告栏与安装提示中的仓库地址同步改为 rzdbaba-china/MerlinClash2

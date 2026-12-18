@@ -28,8 +28,17 @@ port_line=$(cat $yamlpath | grep -n "^port:" | awk -F ":" '{print $1}' | head -1
 echo_date "port:行数为$port_line" >> $LOG_FILE
 echo_date "proxies:行数为$proxies_line" >> $LOG_FILE
 if [ -z "$port_line" ] ; then
-	echo_date "配置文件缺少port:参数，无法创建yaml文件" >> $LOG_FILE
-	return 0
+	if [ -n "$proxies_line" ] ; then
+		# 兼容仅输出片段(proxies/proxy-groups/rules)的订阅(如 Sub-Store)：自动补一行 port 便于后续截取
+		sed -i '1i port: 3333' "$yamlpath"
+		port_line=1
+		proxies_line=$((proxies_line + 1))
+		para1="port: 3333"
+		echo_date "配置文件未包含port:参数，已自动补充 port: 3333（仅用于通过校验，实际使用插件标准头部配置）" >> $LOG_FILE
+	else
+		echo_date "配置文件缺少port:参数，无法创建yaml文件" >> $LOG_FILE
+		return 0
+	fi
 fi
 if [ -z "$proxies_line" ]; then
     echo_date "配置文件缺少proxies:参数，无法创建yaml文件" >> $LOG_FILE
@@ -42,7 +51,6 @@ else
 	echo_date "配置文件检查通过，继续下一步" >> $LOG_FILE
 	return 1
 fi
-
 
 
 
