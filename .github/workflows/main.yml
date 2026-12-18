@@ -3,12 +3,25 @@ name: Build Packages
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'package/**'
+      - 'package_history/**'
   workflow_dispatch:
+    inputs:
+      target:
+        description: "构建目标"
+        type: choice
+        default: all
+        options: [all, arm32, arm64, arm380, arm384]
   release:
     types: [published]
 
 permissions:
   contents: write
+
+env:
+  MIHOMO_VERSION: v1.19.35
+  UPX_VERSION: v5.3.1
 
 jobs:
   build:
@@ -17,13 +30,29 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Build packages
+      - name: 同步 mihomo 最新内核（armv7）
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/mihomo.gz "https://github.com/MetaCubeX/mihomo/releases/download/${MIHOMO_VERSION}/mihomo-linux-armv7-${MIHOMO_VERSION}.gz"
+          gzip -dc /tmp/mihomo.gz > /tmp/mihomo
+          curl -fsSL -o /tmp/upx.tar.xz "https://github.com/upx/upx/releases/download/${UPX_VERSION}/upx-${UPX_VERSION#v}-amd64_linux.tar.xz"
+          tar -xf /tmp/upx.tar.xz -C /tmp
+          /tmp/upx-*/upx --best --lzma -q -f /tmp/mihomo
+          install -m 755 /tmp/mihomo merlinclash/bin32/clash
+          ls -lh merlinclash/bin32/clash
+
+      - name: 打包
         run: |
           chmod +x build.sh
-          bash build.sh
+          target="${{ inputs.target }}"
+          if [ -z "$target" ] || [ "$target" = "all" ]; then
+            bash build.sh
+          else
+            bash build.sh "$target"
+          fi
           cat package/md5sum
 
-      - name: Upload artifacts
+      - name: 上传构建产物
         uses: actions/upload-artifact@v4
         with:
           name: MC2-packages
@@ -32,7 +61,21 @@ jobs:
             package/md5sum
           if-no-files-found: error
 
-      - name: Attach to Release (on tag/release)
+      - name: 提交构建结果到仓库
+        if: github.event_name != 'release'
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add merlinclash/bin32/clash package package_history
+          if git diff --cached --quiet; then
+            echo "构建产物无变化，跳过提交"
+          else
+            git commit -m "chore: 构建 ${MIHOMO_VERSION} armv7 内核产物 [skip ci]"
+            git push
+          fi
+
+      - name: 附加到 Release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
