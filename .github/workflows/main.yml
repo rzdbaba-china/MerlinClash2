@@ -34,7 +34,7 @@ jobs:
       - name: 同步仓库地址指向本库
         run: |
           set -euo pipefail
-          sed -i "s#raw.githubusercontent.com/fastbash/MerlinClash2#raw.githubusercontent.com/${REPO_OWNER}/MerlinClash2#g; s#github.com/fastbash/MerlinClash2#github.com/${REPO_OWNER}/MerlinClash2#g" \
+          sed -i "s#/MerlinClash2/master/#/MerlinClash2/main/#g; s#raw.githubusercontent.com/fastbash/MerlinClash2#raw.githubusercontent.com/${REPO_OWNER}/MerlinClash2#g; s#github.com/fastbash/MerlinClash2#github.com/${REPO_OWNER}/MerlinClash2#g" \
             merlinclash/install.sh merlinclash/webs/Module_merlinclash.asp
           git diff --stat
 
