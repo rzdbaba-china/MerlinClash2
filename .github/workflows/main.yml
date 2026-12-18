@@ -28,7 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: 同步 mihomo 最新内核（armv7）
         run: |
@@ -37,7 +37,8 @@ jobs:
           gzip -dc /tmp/mihomo.gz > /tmp/mihomo
           curl -fsSL -o /tmp/upx.tar.xz "https://github.com/upx/upx/releases/download/${UPX_VERSION}/upx-${UPX_VERSION#v}-amd64_linux.tar.xz"
           tar -xf /tmp/upx.tar.xz -C /tmp
-          /tmp/upx-*/upx --best --lzma -q -f /tmp/mihomo
+          chmod +x /tmp/mihomo
+          /tmp/upx-*/upx --best --lzma -f /tmp/mihomo
           install -m 755 /tmp/mihomo merlinclash/bin32/clash
           ls -lh merlinclash/bin32/clash
 
